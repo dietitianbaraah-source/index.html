@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بدائل النشويات | براءة الفراهيد</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue:        #1E2FCC;
+    --blue-dark:   #1520A8;
+    --blue-deeper: #0F1580;
+    --blue-light:  #2A3FDD;
+    --blue-faint:  #E8EBFF;
+    --blue-mid:    #C5CBFA;
+    --orange:      #F07B1D;
+    --orange-light:#FEF0E3;
+    --white:       #FFFFFF;
+    --off-white:   #F4F6FF;
+    --text-on-blue:#FFFFFF;
+    --text-muted-blue: rgba(255,255,255,0.65);
+    --text-primary:#1A1E4A;
+    --text-secondary:#4A5180;
+    --border:      #DDE0F5;
+    --card-shadow: 0 2px 8px rgba(30,47,204,0.10);
+    --card-shadow-hover: 0 6px 20px rgba(30,47,204,0.18);
+    --radius:      14px;
+    --radius-sm:   8px;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--off-white);
+    color: var(--text-primary);
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  .header {
+    background: var(--blue);
+    background: linear-gradient(135deg, var(--blue-deeper) 0%, var(--blue) 60%, var(--blue-light) 100%);
+    padding: 2.5rem 1.5rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='10' y='10' width='18' height='18' rx='4' stroke='white' stroke-opacity='0.07' stroke-width='1.5'/%3E%3Crect x='52' y='52' width='18' height='18' rx='4' stroke='white' stroke-opacity='0.07' stroke-width='1.5'/%3E%3Ccircle cx='64' cy='16' r='8' stroke='white' stroke-opacity='0.05' stroke-width='1.5'/%3E%3C/svg%3E") repeat;
+    pointer-events: none;
+  }
+  .brand-dot {
+    width: 10px; height: 10px;
+    background: var(--orange);
+    border-radius: 3px;
+    display: inline-block;
+    transform: rotate(45deg);
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .header .brand-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted-blue);
+    letter-spacing: 0.04em;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+  .header h1 {
+    font-size: clamp(24px, 5.5vw, 34px);
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 6px;
+    position: relative;
+  }
+  .header h1 span { color: var(--orange); }
+  .header .tagline {
+    font-size: 14px;
+    color: var(--text-muted-blue);
+    margin-top: 4px;
+  }
+
+  /* ── Macro strip ── */
+  .macro-strip {
+    background: var(--blue-dark);
+    padding: 0.85rem 1.25rem;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .macro-pill {
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50px;
+    padding: 5px 14px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.75);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-family: 'Cairo', sans-serif;
+  }
+  .macro-pill strong { color: var(--orange); font-weight: 700; }
+
+  /* ── Main ── */
+  .main {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 1.75rem 1rem 3rem;
+  }
+
+  /* ── Filters ── */
+  .filters {
+    display: flex;
+    gap: 7px;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: 50px;
+    padding: 6px 18px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-btn:hover { border-color: var(--blue); color: var(--blue); }
+  .filter-btn.active {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: white;
+  }
+
+  /* ── Callout ── */
+  .callout {
+    background: var(--blue);
+    color: white;
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 1.25rem;
+    display: none;
+    position: relative;
+    overflow: hidden;
+  }
+  .callout::after {
+    content: '✓';
+    position: absolute;
+    left: 16px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 28px;
+    opacity: 0.15;
+    font-weight: 900;
+  }
+  .callout.show { display: block; }
+  .callout .cl-label { font-size: 12px; opacity: 0.75; margin-bottom: 3px; }
+  .callout .cl-food  { font-size: 18px; font-weight: 700; }
+  .callout .cl-serve { font-size: 15px; color: var(--orange); font-weight: 700; margin-top: 2px; }
+
+  /* ── Grid ── */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 1.5rem;
+  }
+
+  .food-card {
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 13px 13px;
+    cursor: pointer;
+    transition: box-shadow 0.15s, border-color 0.15s, transform 0.1s;
+    box-shadow: var(--card-shadow);
+    position: relative;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .food-card:hover {
+    border-color: var(--blue);
+    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-2px);
+  }
+  .food-card.selected {
+    border-color: var(--blue);
+    border-width: 2px;
+    background: var(--blue-faint);
+  }
+  .cat-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 50px;
+    display: inline-block;
+    margin-bottom: 8px;
+  }
+  .tag-bread   { background: var(--blue-faint); color: var(--blue); }
+  .tag-grain   { background: #E8F5E9; color: #2E7D32; }
+  .tag-starchy { background: var(--orange-light); color: #C65A00; }
+
+  .food-name    { font-size: 13.5px; font-weight: 700; color: var(--text-primary); margin-bottom: 5px; line-height: 1.4; }
+  .food-serving { font-size: 14px; color: var(--blue); font-weight: 800; }
+
+  .check-badge {
+    position: absolute; top: 10px; left: 10px;
+    width: 20px; height: 20px;
+    background: var(--blue);
+    border-radius: 50%;
+    display: none;
+    align-items: center; justify-content: center;
+    color: white; font-size: 11px; font-weight: 700;
+  }
+  .food-card.selected .check-badge { display: flex; }
+
+  /* ── Tips ── */
+  .tips-section {
+    margin-top: 2rem;
+    border-top: 1.5px solid var(--border);
+    padding-top: 1.5rem;
+  }
+  .tips-title {
+    font-size: 14px; font-weight: 700;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 7px;
+  }
+  .tip-item {
+    font-size: 13px; color: var(--text-secondary);
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex; gap: 9px; align-items: flex-start;
+    line-height: 1.65;
+  }
+  .tip-item:last-child { border-bottom: none; }
+  .tip-dot {
+    width: 7px; height: 7px;
+    background: var(--orange);
+    border-radius: 2px;
+    transform: rotate(45deg);
+    margin-top: 7px;
+    flex-shrink: 0;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    background: var(--blue-deeper);
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    padding: 1.5rem 1rem;
+    font-size: 13px;
+    margin-top: 2rem;
+  }
+  .footer a { color: var(--orange); text-decoration: none; }
+  .footer .footer-brand {
+    font-size: 16px; font-weight: 700;
+    color: white; margin-bottom: 6px;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+
+  @media (max-width: 400px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .macro-pill { font-size: 12px; padding: 4px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="brand-name">
+    <span class="brand-dot"></span>
+    Nutrihonor · نيوتري أونر
+  </div>
+  <h1>بدائل <span>النشويات</span></h1>
+  <div class="tagline">اضغط على أي طعام لمعرفة حصته المكافئة</div>
+</header>
+
+<div class="macro-strip">
+  <div class="macro-pill">الحصة الواحدة <strong>81 سعرة</strong></div>
+  <div class="macro-pill">كربوهيدرات <strong>15 غ</strong></div>
+  <div class="macro-pill">بروتين <strong>3 غ</strong></div>
+  <div class="macro-pill">دهون <strong>1 غ</strong></div>
+</div>
+
+<main class="main">
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="setFilter('all',this)">الكل</button>
+    <button class="filter-btn" onclick="setFilter('bread',this)">خبز</button>
+    <button class="filter-btn" onclick="setFilter('grain',this)">حبوب وأرز</button>
+    <button class="filter-btn" onclick="setFilter('starchy',this)">نشوية وأخرى</button>
+  </div>
+
+  <div class="callout" id="callout">
+    <div class="cl-label">الحصة المكافئة لبديل واحد</div>
+    <div class="cl-food"  id="cl-food"></div>
+    <div class="cl-serve" id="cl-serve"></div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="tips-section">
+    <div class="tips-title"><span>💡</span> إرشادات مهمة</div>
+    <div class="tip-item"><div class="tip-dot"></div><span>حجم الحصة يُقاس <strong>بعد الطبخ</strong> لأن الحبوب تنتفخ بالماء أثناء الطهي</span></div>
+    <div class="tip-item"><div class="tip-dot"></div><span>الخضروات النشوية المحضرة بالزيت تُحسب كبديل نشوي <strong>+ بديل دهون</strong></span></div>
+    <div class="tip-item"><div class="tip-dot"></div><span>البقوليات (عدس، حمص، فول) مصادر ممتازة للبروتين والألياف — تُدرج ضمن قائمة اللحوم أيضاً</span></div>
+    <div class="tip-item"><div class="tip-dot"></div><span>اختر الحبوب الكاملة للحصول على <strong>ألياف أعلى</strong> وشعور بالشبع أطول</span></div>
+    <div class="tip-item"><div class="tip-dot"></div><span>اقرأ ملصق التغذية دائماً عند شراء المنتجات المصنعة</span></div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-brand">
+    <span class="brand-dot"></span>
+    أخصائية التغذية براءة الفراهيد
+  </div>
+  <a href="tel:+962779169692">+962 7 7916 9692</a>
+  &nbsp;·&nbsp;
+  <a href="mailto:dietitianbaraah@gmail.com">dietitianbaraah@gmail.com</a>
+  &nbsp;·&nbsp;
+  @nutrihonor
+</footer>
+
+<script>
+const foods = [
+  { name:"خبز عربي أبيض كبير",       serving:"¼ رغيف",    cat:"bread"   },
+  { name:"خبز أسمر أو أبيض صغير",    serving:"½ رغيف",    cat:"bread"   },
+  { name:"رغيف أفرنجي أبيض أو أسمر", serving:"½ رغيف",    cat:"bread"   },
+  { name:"خبز همبرغر",                serving:"½ رغيف",    cat:"bread"   },
+  { name:"خبز مرقوق",                 serving:"½ رغيف",    cat:"bread"   },
+  { name:"توست طري",                  serving:"1 قطعة",     cat:"bread"   },
+  { name:"توست محمص صغير",            serving:"3 قطع",      cat:"bread"   },
+  { name:"كورن فلكس",                 serving:"½ كوب",      cat:"grain"   },
+  { name:"أرز مطبوخ",                 serving:"⅓ كوب",      cat:"grain"   },
+  { name:"برغل مطبوخ",                serving:"⅓ كوب",      cat:"grain"   },
+  { name:"فريكة مطبوخة",              serving:"⅓ كوب",      cat:"grain"   },
+  { name:"شوفان مطبوخ",               serving:"⅓ كوب",      cat:"grain"   },
+  { name:"مغربية مطبوخة",             serving:"⅓ كوب",      cat:"grain"   },
+  { name:"معكرونة مطبوخة",            serving:"½ كوب",      cat:"grain"   },
+  { name:"بطاطا مشوية أو مسلوقة",    serving:"حبة وسط",    cat:"starchy" },
+  { name:"بوشار (فشار)",              serving:"3 أكواب",     cat:"starchy" },
+  { name:"كستناء مشوية",              serving:"7 حبات",      cat:"starchy" },
+];
+
+const tagMap   = { bread:"tag-bread", grain:"tag-grain", starchy:"tag-starchy" };
+const labelMap = { bread:"خبز", grain:"حبوب وأرز", starchy:"نشوية وأخرى" };
+
+let currentFilter = "all";
+let selectedName  = null;
+
+function renderGrid() {
+  const g = document.getElementById("grid");
+  g.innerHTML = "";
+  foods.filter(f => currentFilter==="all" || f.cat===currentFilter).forEach(f => {
+    const d = document.createElement("div");
+    d.className = "food-card" + (selectedName===f.name?" selected":"");
+    d.innerHTML =
+      `<div class="check-badge">✓</div>` +
+      `<div class="cat-tag ${tagMap[f.cat]}">${labelMap[f.cat]}</div>` +
+      `<div class="food-name">${f.name}</div>` +
+      `<div class="food-serving">${f.serving}</div>`;
+    d.onclick = () => select(f);
+    g.appendChild(d);
+  });
+}
+
+function select(f) {
+  selectedName = f.name;
+  document.getElementById("cl-food").textContent  = f.name;
+  document.getElementById("cl-serve").textContent = "الحصة: " + f.serving;
+  const c = document.getElementById("callout");
+  c.classList.add("show");
+  c.scrollIntoView({ behavior:"smooth", block:"nearest" });
+  renderGrid();
+}
+
+function setFilter(cat, btn) {
+  currentFilter = cat; selectedName = null;
+  document.getElementById("callout").classList.remove("show");
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderGrid();
+}
+
+renderGrid();
+</script>
+</body>
+</html>
